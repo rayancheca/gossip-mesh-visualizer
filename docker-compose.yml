@@ -1,0 +1,8 @@
+services:
+  visualizer:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+    command: ["--port", "8080", "--nodes", "8"]
