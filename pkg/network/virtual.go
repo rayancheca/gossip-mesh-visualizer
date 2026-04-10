@@ -4,12 +4,10 @@ import (
 	"math/rand"
 	"sync"
 	"time"
-
-	"github.com/rayancheca/gossip-mesh-visualizer/pkg/swim"
 )
 
 type VirtualNetwork struct {
-	nodes    map[string]chan swim.Message
+	nodes    map[string]chan any
 	latency  time.Duration
 	jitter   time.Duration
 	lossRate float64
@@ -21,17 +19,17 @@ type VirtualNetwork struct {
 
 func NewVirtualNetwork(latency, jitter time.Duration, lossRate float64) *VirtualNetwork {
 	return &VirtualNetwork{
-		nodes:    make(map[string]chan swim.Message),
+		nodes:    make(map[string]chan any),
 		latency:  latency,
 		jitter:   jitter,
 		lossRate: lossRate,
 	}
 }
 
-func (vn *VirtualNetwork) Register(nodeID string) chan swim.Message {
+func (vn *VirtualNetwork) Register(nodeID string) chan any {
 	vn.mu.Lock()
 	defer vn.mu.Unlock()
-	ch := make(chan swim.Message, 64)
+	ch := make(chan any, 64)
 	vn.nodes[nodeID] = ch
 	return ch
 }
@@ -45,7 +43,7 @@ func (vn *VirtualNetwork) Deregister(nodeID string) {
 	}
 }
 
-func (vn *VirtualNetwork) Send(from, to string, msg swim.Message) {
+func (vn *VirtualNetwork) Send(from, to string, msg any) {
 	if rand.Float64() < vn.lossRate {
 		return
 	}
