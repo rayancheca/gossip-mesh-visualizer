@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gossip Mesh Visualizer</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <header id="metrics-bar">
+            <div class="metric-card">
+                <span class="metric-label">Total Nodes</span>
+                <span class="metric-value" id="metric-total">0</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Alive</span>
+                <span class="metric-value alive" id="metric-alive">0</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Suspect</span>
+                <span class="metric-value suspect" id="metric-suspect">0</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Dead</span>
+                <span class="metric-value dead" id="metric-dead">0</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Msgs/sec</span>
+                <span class="metric-value" id="metric-mps">0</span>
+            </div>
+            <div class="metric-card connection-status">
+                <span class="status-dot" id="status-dot"></span>
+                <span class="metric-label" id="status-text">Connecting...</span>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <div id="graph-container">
+                <svg id="graph-svg"></svg>
+            </div>
+
+            <aside id="control-panel">
+                <h2>Controls</h2>
+
+                <section class="control-section">
+                    <h3>Cluster</h3>
+                    <button id="btn-add-node" class="btn btn-primary">Add Node</button>
+                    <div class="input-group">
+                        <input type="number" id="input-add-count" value="3" min="1" max="20">
+                        <button id="btn-add-nodes" class="btn btn-primary">Add N Nodes</button>
+                    </div>
+                    <button id="btn-stop-all" class="btn btn-danger">Stop All</button>
+                </section>
+
+                <section class="control-section">
+                    <h3>Nodes</h3>
+                    <div id="node-list" class="node-list"></div>
+                </section>
+
+                <section class="control-section">
+                    <h3>Network Partition</h3>
+                    <div class="partition-groups">
+                        <div>
+                            <label>Group A</label>
+                            <select id="partition-a" multiple></select>
+                        </div>
+                        <div>
+                            <label>Group B</label>
+                            <select id="partition-b" multiple></select>
+                        </div>
+                    </div>
+                    <button id="btn-partition" class="btn btn-warning">Create Partition</button>
+                    <button id="btn-heal" class="btn btn-primary">Heal Partition</button>
+                </section>
+
+                <section class="control-section">
+                    <h3>Simulation Speed</h3>
+                    <input type="range" id="speed-slider" min="50" max="500" value="100" step="10">
+                    <span id="speed-label">1.0x</span>
+                </section>
+            </aside>
+        </main>
+
+        <div id="timeline-panel">
+            <div class="timeline-header">
+                <h3>Event Timeline</h3>
+                <div class="timeline-filters">
+                    <label><input type="checkbox" id="filter-ping" checked> Ping/Ack</label>
+                    <label><input type="checkbox" id="filter-state" checked> State Changes</label>
+                </div>
+            </div>
+            <div id="timeline-entries"></div>
+        </div>
+    </div>
+
+    <script src="lib/d3.v7.min.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
