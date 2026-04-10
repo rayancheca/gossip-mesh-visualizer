@@ -1,0 +1,5 @@
+gossip-mesh-visualizer
+*.exe
+*.test
+*.out
+.DS_Store
